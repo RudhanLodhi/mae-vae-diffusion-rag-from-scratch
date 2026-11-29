@@ -5,7 +5,15 @@ import torch
 
 
 def save_grid(images, path, nrow=8, titles=None):
-    """images: (N, C, H, W) in [0, 1]. Saves an nrow-wide grid to `path`."""
+    """images: (N, C, H, W) in [0, 1]
+    saves an nrow-wide grid to `path`
+    
+    Args:
+        images (torch.Tensor): shape (N, C, H, W), the images to save
+        path (str): the path to save the grid to
+        nrow (int): the number of images per row
+        titles (list of str): the titles for each image
+    """
     images = images.detach().cpu().clamp(0, 1)
     n = images.shape[0]
     rows = (n + nrow - 1) // nrow
