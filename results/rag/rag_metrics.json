@@ -1,0 +1,75 @@
+{
+  "data_stats": {
+    "num_abstracts": 40181,
+    "num_chunks": 79332,
+    "num_test_questions": 707,
+    "mean_relevant_abstracts": 8.66
+  },
+  "retrieval": {
+    "hit@1": 0.6223,
+    "hit@5": 0.8161,
+    "hit@10": 0.8614,
+    "recall@1": 0.6223,
+    "recall@5": 0.5863,
+    "recall@10": 0.6024,
+    "mrr@10": 0.7061,
+    "recall_curve": {
+      "1": 0.6223,
+      "2": 0.6117,
+      "3": 0.5978,
+      "4": 0.5906,
+      "5": 0.5863,
+      "6": 0.5856,
+      "7": 0.5918,
+      "8": 0.5904,
+      "9": 0.5999,
+      "10": 0.6024,
+      "11": 0.6054,
+      "12": 0.6121,
+      "13": 0.6153,
+      "14": 0.6192,
+      "15": 0.6233,
+      "16": 0.625,
+      "17": 0.6307,
+      "18": 0.6321,
+      "19": 0.634,
+      "20": 0.638
+    }
+  },
+  "generation": {
+    "num_questions": 100,
+    "rouge_l": 0.2796,
+    "citation_precision": 0.7843,
+    "valid_citations": 40,
+    "total_citations": 51,
+    "idk_rate": 0.06,
+    "idk_count": 6
+  },
+  "num_retrieval_failures_at_10": 98,
+  "sample_failed_qids": [
+    4213,
+    4456,
+    3807,
+    4212,
+    3829,
+    2630,
+    3970,
+    3886,
+    181,
+    4283
+  ],
+  "correctness_check": {
+    "max_chunk_words": 150,
+    "max_norm_error": 0.0,
+    "perfect_retriever_scores": {
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0
+    },
+    "passed": true
+  }
+}
