@@ -1,0 +1,4 @@
+model,parameters,final_training_loss,time_gpu
+MAE (encoder + decoder),3173248,0.005802,481.7 s / Tesla T4
+VAE,220385,130.85,21.9 s / A100-40GB
+DDPM U-Net,4028353,0.02293,443.3 s / A100-40GB

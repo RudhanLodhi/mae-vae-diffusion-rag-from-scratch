@@ -1,0 +1,7 @@
+metric,value,notes
+MAE few-label classifier test accuracy,54.70%,2954 / 5400 images; chance is 10%
+VAE test negative ELBO,131.08 nats,106.39 reconstruction + 24.70 KL
+Diffusion blind test member 1 correct (of 40),pending,requires human scoring in results/human_eval.csv
+Diffusion blind test member 2 correct (of 40),pending,requires human scoring in results/human_eval.csv
+Diffusion images where both members agreed (of 40),pending,requires human scoring in results/human_eval.csv
+Diffusion test MSE,0.02243,supplementary noise-prediction MSE on the UHaT test split

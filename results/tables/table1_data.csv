@@ -1,0 +1,11 @@
+dataset,item,value,notes
+EuroSAT,train images,16200,
+EuroSAT,test images,5400,
+EuroSAT,labelled images used,160,16 per class
+UHaT,character classes,40,
+UHaT,train images,28328,
+UHaT,test images,4747,
+BioASQ,abstracts,40181,
+BioASQ,chunks,79332,150-word chunks with 30-word overlap
+BioASQ,test questions,707,
+BioASQ,mean relevant abstracts per test question,8.66,

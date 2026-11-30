@@ -1,0 +1,8 @@
+metric,value,notes
+ROUGE-L,0.2796,first 100 test questions
+Citation precision,0.7843,40 valid citations out of 51
+"I don't know" rate,0.06,6 out of 100 answers
+"Human supported, member 1 (of 20)",pending,requires human scoring in results/human_eval.csv
+"Human supported, member 2 (of 20)",pending,requires human scoring in results/human_eval.csv
+"Human correct, member 1 (of 20)",pending,requires human scoring in results/human_eval.csv
+"Human correct, member 2 (of 20)",pending,requires human scoring in results/human_eval.csv

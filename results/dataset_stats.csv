@@ -6,6 +6,6 @@ UHaT,character classes,40
 UHaT,train images,28328
 UHaT,test images,4747
 BioASQ,abstracts,40181
-BioASQ,chunks,
+BioASQ,chunks,79332
 BioASQ,test questions,707
 BioASQ,mean relevant abstracts per test question,8.66
