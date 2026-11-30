@@ -25,7 +25,13 @@ def run_part(part, args):
         )
 
     elif part == "diffusion":
-        pass
+        from part_c_diffusion.eval import eval_diffusion
+        eval_diffusion(
+            uhat_root=str(data_dir / "uhat"),
+            ckpt_path=str(ckpt_dir / "diffusion.pt"),
+            results_dir=args.results_dir,
+            seed=args.seed,
+        )
 
     elif part == "rag":
         pass

@@ -43,7 +43,12 @@ def run_part(part, args):
         )
 
     elif part == "diffusion":
-        pass
+        from part_c_diffusion.train import train_diffusion
+        train_diffusion(
+            uhat_root=str(data_dir / "uhat"),
+            ckpt_path=str(ckpt_dir / "diffusion.pt"),
+            **common_train,
+        )
 
     elif part == "rag":
         pass

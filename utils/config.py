@@ -16,4 +16,5 @@ CHKPT_DIR = ROOT / "checkpoints"
 CHKPNT_MAE = ROOT / "checkpoints" / "mae.pt"
 CHKPNT_MAE_CLF = ROOT / "checkpoints" / "mae_clf.pt"
 CHKPNT_VAE = ROOT / "checkpoints" / "vae.pt"
+CHKPNT_DIFFUSION = ROOT / "checkpoints" / "diffusion.pt"
 HF_TOKEN = os.getenv("HF_TOKEN")
