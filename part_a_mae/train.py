@@ -11,13 +11,13 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 
 from part_a_mae.model import MAE, mae_loss
-from utils.config import CHKPNT_MAE, RESULTS_DIR
+from utils.config import CHKPNT_MAE, RESULTS_MAE_DIR
 from utils.eurosat import load_eurosat_split
 
 
 def train_mae(
     ckpt_path=CHKPNT_MAE,
-    results_dir=RESULTS_DIR,
+    results_dir=RESULTS_MAE_DIR,
     epochs=100,
     batch_size=256,
     lr=5e-4,

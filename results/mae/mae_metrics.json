@@ -1,0 +1,146 @@
+{
+  "test_accuracy": 0.547,
+  "test_accuracy_pct": 54.7,
+  "num_test_images": 5400,
+  "per_class_accuracy": {
+    "AnnualCrop": 0.4279,
+    "Forest": 0.8109,
+    "HerbaceousVegetation": 0.5026,
+    "Highway": 0.2802,
+    "Industrial": 0.8204,
+    "Pasture": 0.6263,
+    "PermanentCrop": 0.5242,
+    "Residential": 0.5451,
+    "River": 0.4234,
+    "SeaLake": 0.5123
+  },
+  "confusion_matrix": [
+    [
+      255,
+      7,
+      24,
+      58,
+      29,
+      31,
+      142,
+      43,
+      7,
+      0
+    ],
+    [
+      0,
+      493,
+      2,
+      0,
+      0,
+      51,
+      0,
+      0,
+      35,
+      27
+    ],
+    [
+      5,
+      18,
+      288,
+      25,
+      21,
+      5,
+      69,
+      99,
+      38,
+      5
+    ],
+    [
+      36,
+      20,
+      50,
+      139,
+      19,
+      48,
+      43,
+      44,
+      94,
+      3
+    ],
+    [
+      1,
+      0,
+      3,
+      16,
+      411,
+      0,
+      5,
+      60,
+      5,
+      0
+    ],
+    [
+      2,
+      13,
+      37,
+      9,
+      0,
+      248,
+      3,
+      4,
+      80,
+      0
+    ],
+    [
+      17,
+      6,
+      122,
+      37,
+      25,
+      11,
+      282,
+      29,
+      9,
+      0
+    ],
+    [
+      0,
+      2,
+      133,
+      18,
+      29,
+      6,
+      30,
+      302,
+      34,
+      0
+    ],
+    [
+      29,
+      37,
+      5,
+      130,
+      14,
+      63,
+      6,
+      20,
+      224,
+      1
+    ],
+    [
+      1,
+      42,
+      0,
+      0,
+      1,
+      147,
+      0,
+      35,
+      71,
+      312
+    ]
+  ],
+  "correctness_check": {
+    "masked_patches_per_image": 48,
+    "total_patches": 64,
+    "visible_perturbation_loss_delta": 0.0,
+    "masked_perturbation_loss_delta": 1.009759,
+    "passed": true
+  }
+}

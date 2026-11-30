@@ -24,11 +24,13 @@ def run_part(part, args):
         from part_a_mae.train import train_mae
         from part_a_mae.classifier import train_classifier
         mae_ckpt = str(ckpt_dir / "mae.pt")
-        train_mae(ckpt_path=mae_ckpt, **common_train)
+        mae_res = str(Path(args.results_dir) / "mae")
+        mae_train_kwargs = {**common_train, "results_dir": mae_res}
+        train_mae(ckpt_path=mae_ckpt, **mae_train_kwargs)
         train_classifier(
             mae_ckpt=mae_ckpt,
             clf_ckpt=str(ckpt_dir / "mae_clf.pt"),
-            results_dir=args.results_dir,
+            results_dir=mae_res,
             seed=args.seed,
         )
 

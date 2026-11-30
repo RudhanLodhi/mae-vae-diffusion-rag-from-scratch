@@ -12,7 +12,7 @@ import torch.nn as nn
 
 from part_a_mae.classifier import predict
 from part_a_mae.model import MAE, mae_loss
-from utils.config import CHKPNT_MAE, CHKPNT_MAE_CLF, RESULTS_DIR
+from utils.config import CHKPNT_MAE, CHKPNT_MAE_CLF, RESULTS_MAE_DIR
 from utils.eurosat import CLASS_NAMES, load_eurosat_split
 from utils.viz import save_grid
 
@@ -123,7 +123,7 @@ def check_mae_correctness(model=None, device=None):
     return result
 
 
-def eval_mae(mae_ckpt=CHKPNT_MAE, clf_ckpt=CHKPNT_MAE_CLF, results_dir=RESULTS_DIR, seed=42):
+def eval_mae(mae_ckpt=CHKPNT_MAE, clf_ckpt=CHKPNT_MAE_CLF, results_dir=RESULTS_MAE_DIR, seed=42):
     """Evaluate pretrained MAE reconstructions and few-label classifier on EuroSAT test set.
 
     Args:

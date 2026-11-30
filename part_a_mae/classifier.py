@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 
 from part_a_mae.model import MAE
-from utils.config import CHKPNT_MAE, CHKPNT_MAE_CLF, RESULTS_DIR
+from utils.config import CHKPNT_MAE, CHKPNT_MAE_CLF, RESULTS_MAE_DIR
 from utils.eurosat import CLASS_NAMES, few_label_indices, load_eurosat_split
 
 
@@ -35,7 +35,7 @@ def extract_features(mae, images, device, batch_size=256):
 def train_classifier(
     mae_ckpt=CHKPNT_MAE,
     clf_ckpt=CHKPNT_MAE_CLF,
-    results_dir=RESULTS_DIR,
+    results_dir=RESULTS_MAE_DIR,
     epochs=200,
     lr=1e-3,
     seed=42,

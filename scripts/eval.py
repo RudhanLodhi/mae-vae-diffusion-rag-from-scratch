@@ -11,7 +11,7 @@ def run_part(part, args):
         eval_mae(
             mae_ckpt=str(ckpt_dir / "mae.pt"),
             clf_ckpt=str(ckpt_dir / "mae_clf.pt"),
-            results_dir=args.results_dir,
+            results_dir=str(Path(args.results_dir) / "mae"),
             seed=args.seed,
         )
 

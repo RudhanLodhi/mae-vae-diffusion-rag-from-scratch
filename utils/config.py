@@ -10,6 +10,7 @@ UHAT_ROOT = ROOT / "data" / "uhat"
 BIOASQ_ROOT = ROOT / "data" / "bioasq"
 
 RESULTS_DIR = ROOT / "results"
+RESULTS_MAE_DIR = RESULTS_DIR / "mae"
 
 CHKPT_DIR = ROOT / "checkpoints"
 CHKPNT_MAE = ROOT / "checkpoints" / "mae.pt"
