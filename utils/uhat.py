@@ -75,4 +75,5 @@ def load_uhat_characters(root=UHAT_ROOT, split="train", class_names=None):
     # white, so invert to get white strokes on black
     flip = x.mean(dim=(1, 2, 3)) > 0.5
     x[flip] = 1.0 - x[flip]
-    return x, torch.tensor(labels, dtype=torch.long), class_names
+    y = torch.tensor(labels, dtype=torch.long)
+    return x, y, class_names
