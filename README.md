@@ -22,19 +22,30 @@ Four generative models from scratch, unified in one web application.
 ```text
 .
 ├── data/                # Local datasets (e.g. data/uhat/; gitignored, not pushed)
-├── scripts/             # Data loaders and visualization helpers (scripts only)
+├── utils/               # Data loaders, shared config, visualization helpers
 │   ├── eurosat.py       # EuroSAT RGB loader, few-label indices, patchify/unpatchify
 │   ├── uhat.py          # UHaT character loader (28x28 white-on-black)
 │   ├── bioasq.py        # BioASQ corpus and question-answer-passages loaders
 │   ├── viz.py           # Image grid saving utility
-│   └── check_starter.py # Sanity check script for all three datasets
+│   └── config.py        # Paths, dotenv/HF token, checkpoint locations
+├── scripts/             # Entry points
+│   ├── check_starter.py # Sanity check script for all three datasets
+│   ├── train.py         # Unified training CLI (`--part mae|vae|diffusion|rag`)
+│   ├── eval.py          # Unified evaluation CLI
+│   └── train_modal.py   # Runs training/eval on a Modal GPU
 ├── part_a_mae/          # Part A: MAE model, pretraining, reconstructions, few-label classifier
 ├── part_b_vae/          # Part B: VAE model, training, reconstructions, samples, interpolation
 ├── part_c_diffusion/    # Part C: DDPM noise schedule, training, sampling
 ├── part_d_rag/          # Part D: chunking, embedding index, search, metrics, generation, eval
 ├── results/             # Figures, tables, rag_answers.jsonl, human_eval.csv, analysis.md, samples.md
 │   └── starter/         # Example grids saved by scripts/check_starter.py
-├── app/                 # Unified web front end with 4 tabs (MAE, VAE, Diffusion, RAG)
+├── app/                 # Unified FastAPI web app with 4 tabs
+│   ├── app.py           # Routes (`uvicorn app.app:app`)
+│   ├── services.py      # Lazy model registry + inference helpers
+│   ├── render.py        # Tensor -> base64 PNG contact sheets
+│   ├── templates/       # index.html (nav bar with one icon per tab)
+│   └── static/          # style.css, app.js
+├── modal_app.py         # Modal deployment of the web app (volume-backed checkpoints)
 ├── requirements.txt     # Python dependencies
 └── README.md            # Setup, run instructions, correctness checks, and weight links
 ```
@@ -64,27 +75,163 @@ cd scripts
 python check_starter.py
 ```
 
-This prints dataset shapes/counts and saves `results/starter/eurosat_examples.png` and `results/starter/uhat_examples.png`.
+This prints dataset shapes/counts and saves `results/starter/eurosat_examples.png` and `results/starter/uhat_examples.png`. The recorded output is in [`results/starter/task0_output.txt`](results/starter/task0_output.txt).
 
-### 4. Training, Evaluation & Web App
+### 4. Training & Evaluation
 
-- **Part A (MAE):** `python -m part_a_mae...`
-- **Part B (VAE):** `python -m part_b_vae...`
-- **Part C (Diffusion):** `python -m part_c_diffusion...`
-- **Part D (RAG):** `python -m part_d_rag...`
-- **Web App:** Launch from `app/` once all four models are trained.
+Run from the repository root so the `utils/` and `part_*` packages import cleanly:
+
+```bash
+python -m scripts.train --part mae          # pretrain + few-label classifier
+python -m scripts.train --part vae
+python -m scripts.train --part diffusion
+python -m scripts.eval  --part mae          # writes figures/metrics into results/
+python -m scripts.eval  --part vae
+python -m scripts.eval  --part diffusion
+python -c "from part_d_rag.build_index import build_index; build_index()"
+```
+
+Checkpoints are written to `checkpoints/`: `mae.pt`, `mae_clf.pt`, `vae.pt`,
+`diffusion.pt`, and `rag_index/{chunks.json,embeddings.npy}`.
+
+### 5. Web App (local)
+
+The unified four-tab studio is in `app/` — FastAPI on the server, vanilla JS on the
+client, no build step.
+
+```bash
+uvicorn app.app:app --port 8000
+```
+
+Open <http://localhost:8000>. The four tabs:
+
+- **Satellite (MAE):** pick a EuroSAT test tile → masked input, reconstruction, and the
+  few-label classifier's reading with class probabilities.
+- **Handwriting (VAE):** draw 64 samples from `N(0, I)`, then slide along the latent walk
+  between two chosen characters.
+- **Diffusion (DDPM):** pick one of the 40 Urdu characters and generate 8 samples.
+- **Evidence (RAG):** ask a biomedical question → grounded answer, the cited passages with
+  their abstract ids, and the medical notice.
+
+Set `APP_DISABLE_GENERATOR=1` to run the RAG tab in retrieval-only mode (handy on a CPU-only
+laptop). If a checkpoint is missing, that tab disables itself with a hint instead of failing.
+
+### 6. Web App on Modal (GPU)
+
+`modal_app.py` serves the same FastAPI app on an L4 with the checkpoints read from the
+`mae-vae-diffusion-rag-from-scratch` volume. The volume is mounted at `/vol` and the
+project's `checkpoints/`, `data/`, and `results/` folders are linked to it, so the
+checkpoints uploaded with
+
+```bash
+modal volume put --force mae-vae-diffusion-rag-from-scratch ./checkpoints /checkpoints
+```
+
+are used directly (`/vol/checkpoints/...`). Deploy with:
+
+```bash
+modal serve modal_app.py     # dev endpoint, live-reloads on file changes
+modal deploy modal_app.py    # persistent public endpoint
+```
+
+On first boot the app preloads MAE, VAE, DDPM, MiniLM, and Qwen2.5-1.5B (cached under
+`/vol/hf`), so the first deployment takes a few minutes. Set `PRELOAD=0` in the image env
+to skip warmup. The first MAE request downloads the EuroSAT test split into
+`/vol/data/eurosat` and commits it back to the volume.
+
+
+---
+
+## Results
+
+The required result tables and qualitative write-ups are in:
+
+- [`results/tables.md`](results/tables.md) — Tables 1–5 in the assignment layout.
+- [`results/tables/`](results/tables/) — the same tables as CSV files.
+- [`results/analysis.md`](results/analysis.md) — answers to analysis questions E.1–E.7.
+- [`results/samples.md`](results/samples.md) — five RAG examples with answers, cited passages and reference answers.
+- [`results/human_eval.csv`](results/human_eval.csv) — RAG review sheet plus the 40-character diffusion blind-test sheet. Human judgement columns are intentionally blank until the blind test/review is completed.
+- [`results/human_eval_diffusion_key.csv`](results/diffusion/diffusion_samples.pnghuman_eval_diffusion_key.csv) — answer key mapping the blinded diffusion sheet to the generated character labels. Keep it separate while scoring.
+- `results/mae/mae_metrics.json`, `results/vae_history.json`, `results/diffusion_history.json`, `results/rag/rag_metrics.json` — raw metrics.
+- `results/rag/rag_answers.jsonl` — 100 generated RAG answers with retrieved chunks.
+
+Key image results: MAE few-label accuracy **54.70%**, VAE test negative ELBO
+**131.08 = 106.39 + 24.70 nats**, and DDPM test noise MSE **0.02243**.
 
 ---
 
 ## Trained Weights
 
-- **Part A (MAE):** TBD
-- **Part B (VAE):** TBD
-- **Part C (DDPM):** TBD
-- **Part D (Chunk Index):** TBD
+Local checkpoints are ignored by Git (`checkpoints/` is in `.gitignore`). The files used
+for the reported results are:
+
+- **Part A (MAE):** `checkpoints/mae.pt` (encoder + decoder) and `checkpoints/mae_clf.pt` (linear classifier)
+- **Part B (VAE):** `checkpoints/vae.pt`
+- **Part C (DDPM):** `checkpoints/diffusion.pt`
+- **Part D (Chunk Index):** `checkpoints/rag_index/`
+
+> Public Hugging Face / Google Drive links still need to be added after upload. No links
+> are fabricated here.
 
 ---
 
-## Correctness Checks & App Screenshots
+## Correctness Checks
 
-*(To be populated with outputs from Section 3.6 correctness checks and screenshots of all four app tabs.)*
+The Section 3.6 checks pass; the stored evidence is in
+`results/mae/mae_metrics.json` and `results/rag/rag_metrics.json`.
+
+### MAE
+
+```text
+masked patches per image : 48 / 64
+visible-perturbation loss delta : 0.0
+masked-perturbation loss delta  : 1.009759
+status : PASSED
+```
+
+Every image masks exactly 48 of 64 patches, and changing visible patches does not change
+the loss while changing masked patches does.
+
+### VAE
+
+The closed-form KL term is a sum of `0.5 * (mu^2 + exp(logvar) - logvar - 1)`. Each
+summand is `>= 0` because `exp(x) - x - 1 >= 0`, so the KL term is never negative.
+At `mu = 0, logvar = 0`:
+
+```text
+KL(mu=0, logvar=0) = 0.0000
+min KL over 1000 random (mu, logvar) draws = 8.6425
+number of negative KL values = 0
+```
+
+### DDPM
+
+With `T = 1000`, `beta` linear from `1e-4` to `0.02`:
+
+```text
+alpha_bar_T = 4.0358e-05
+```
+
+This is close to `4e-5`, so `x_T` is almost pure noise. The t = 999 panel of
+`results/diffusion_progression.png` shows a noise-like image before denoising.
+
+### RAG
+
+```text
+max chunk words : 150 (limit 150)
+max embedding norm error : 0.0
+perfect-retriever Hit@1 / Hit@5 / Hit@10 : 1.0 / 1.0 / 1.0
+perfect-retriever Recall@1 / Recall@5 / Recall@10 : 1.0 / 1.0 / 1.0
+perfect-retriever MRR@10 : 1.0
+status : PASSED
+```
+
+### App screenshots
+
+| MAE (`/#mae`) | VAE (`/#vae`) |
+| :---: | :---: |
+| ![MAE](./results/frontend1_mae.png) | ![VAE](./results/frontend2_vae.png) |
+
+| Diffusion (`/#diffusion`) | RAG (`/#rag`) |
+| :---: | :---: |
+| ![Diffusion](./results/frontend3_diffusion.png) | ![RAG](./results/frontend4_rag.png) |

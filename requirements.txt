@@ -8,3 +8,5 @@ matplotlib
 pillow
 modal
 python-dotenv
+fastapi
+uvicorn[standard]

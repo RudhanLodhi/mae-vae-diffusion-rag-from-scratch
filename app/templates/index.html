@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Generatives · Studio 04</title>
+<meta name="description" content="A studio for four generative models: MAE on satellite tiles, VAE and DDPM on Urdu handwriting, and RAG over PubMed abstracts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171610'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23f2eee4' text-anchor='middle'%3E04%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=1">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#mae" aria-label="Four Generatives, home">
+    <span class="brand__mark">04</span>
+    <span class="brand__text">
+      <span class="brand__name">Four Generatives</span>
+      <span class="brand__sub">MAE · VAE · DDPM · RAG</span>
+    </span>
+  </a>
+
+  <nav class="tabs" role="tablist" aria-label="Model sections">
+    <button class="tab is-active" id="tab-mae" data-tab="mae" aria-label="Satellite — masked autoencoder" role="tab" aria-selected="true" aria-controls="panel-mae">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.4"/><path d="M14 17.5h7M17.5 14v7"/>
+      </svg>
+      <span class="tab__label">Satellite</span><span class="tab__num">01</span>
+    </button>
+    <button class="tab" id="tab-vae" data-tab="vae" aria-label="Handwriting — variational autoencoder" role="tab" aria-selected="false" aria-controls="panel-vae">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12c2.4 0 3.4-7 5.8-7s3.4 14 5.8 14 3.4-7 8.4-7"/>
+      </svg>
+      <span class="tab__label">Handwriting</span><span class="tab__num">02</span>
+    </button>
+    <button class="tab" id="tab-diffusion" data-tab="diffusion" aria-label="Diffusion — denoising model" role="tab" aria-selected="false" aria-controls="panel-diffusion">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 3.5 12.6 8 17 9.6 12.6 11.2 11 15.7 9.4 11.2 5 9.6 9.4 8 11 3.5Z"/>
+        <path d="m18 14.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+      </svg>
+      <span class="tab__label">Diffusion</span><span class="tab__num">03</span>
+    </button>
+    <button class="tab" id="tab-rag" data-tab="rag" aria-label="Evidence — retrieval-augmented generation" role="tab" aria-selected="false" aria-controls="panel-rag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>
+        <path d="M13.5 3v5.5H19"/><circle cx="17" cy="16" r="3"/><path d="m19.3 18.3 1.9 1.9"/>
+      </svg>
+      <span class="tab__label">Evidence</span><span class="tab__num">04</span>
+    </button>
+  </nav>
+
+  <div class="topbar__meta">
+    <span class="chip" id="device-chip"><i class="dot"></i><span>connecting</span></span>
+    <span class="topbar__term">Fall 2026</span>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ============================================================ MAE -->
+  <section class="panel is-active" id="panel-mae" role="tabpanel" aria-labelledby="tab-mae">
+    <header class="head">
+      <p class="eyebrow"><span class="eyebrow__num">A</span> Masked autoencoder · EuroSAT</p>
+      <h1>Seeing through the <em>gaps</em>.</h1>
+      <p class="lede">A satellite tile is cut into 64 patches and 75% of them disappear. The encoder sees only the survivors; the decoder paints the rest back. A linear probe trained on 160 labels names the land cover.</p>
+    </header>
+
+    <div class="grid grid--mae-top">
+      <article class="card card--library">
+        <div class="card__head">
+          <h2 class="card__title">Tile library</h2>
+          <button class="btn btn--ghost btn--sm" id="mae-shuffle" type="button">Reshuffle</button>
+        </div>
+        <div class="filmstrip" id="mae-tiles" aria-busy="true" aria-label="EuroSAT test tiles"></div>
+        <p class="hint" id="mae-hint">EuroSAT test split</p>
+      </article>
+
+      <article class="card card--readout">
+        <div class="card__head">
+          <h2 class="card__title">Classifier reading</h2>
+          <span class="badge badge--quiet" id="mae-conf">—</span>
+        </div>
+        <p class="pred" id="mae-pred">—</p>
+        <p class="truth" id="mae-truth">Pick a tile to classify.</p>
+        <div class="probs" id="mae-probs"></div>
+      </article>
+    </div>
+
+    <div class="grid grid--three">
+      <figure class="shot">
+        <figcaption><span>Masked input</span><span class="mono">48 / 64 hidden</span></figcaption>
+        <div class="shot__frame" id="frame-masked"><img id="mae-masked" hidden alt="EuroSAT tile with masked patches"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption><span>Reconstruction</span><span class="mono">predicted patches</span></figcaption>
+        <div class="shot__frame" id="frame-recon"><img id="mae-recon" hidden alt="MAE reconstruction of the tile"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption><span>Original</span><span class="mono">ground truth</span></figcaption>
+        <div class="shot__frame" id="frame-orig"><img id="mae-orig" hidden alt="Original EuroSAT tile"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ VAE -->
+  <section class="panel" id="panel-vae" role="tabpanel" aria-labelledby="tab-vae" hidden>
+    <header class="head">
+      <p class="eyebrow"><span class="eyebrow__num">B</span> Variational autoencoder · UHaT</p>
+      <h1>A latent <em>hand</em>.</h1>
+      <p class="lede">Sixteen dimensions for a handwritten alphabet. Draw fresh characters from the prior, then slide along the latent line between two real test characters and watch one become the other.</p>
+    </header>
+
+    <div class="grid grid--vae">
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title">From the prior</h2>
+          <button class="btn btn--ghost btn--sm" id="vae-draw" type="button">New draw</button>
+        </div>
+        <div class="stage stage--grid" id="vae-stage"><img id="vae-grid" hidden alt="64 VAE samples"></div>
+        <p class="hint" id="vae-hint">64 samples · z ~ N(0, I)</p>
+      </article>
+
+      <article class="card card--walk">
+        <div class="card__head">
+          <h2 class="card__title">Latent walk</h2>
+          <button class="btn btn--ghost btn--sm" id="vae-remix" type="button">New endpoints</button>
+        </div>
+        <div class="selects">
+          <label class="field"><span>Start</span><select id="vae-a"></select></label>
+          <label class="field"><span>End</span><select id="vae-b"></select></label>
+        </div>
+        <div class="stage stage--single"><img id="vae-frame" hidden alt="Interpolated character"></div>
+        <div class="slider-row">
+          <input id="vae-slider" type="range" min="0" max="10" value="0" step="1" aria-label="Interpolation position">
+          <span class="mono" id="vae-t">t = 0.00</span>
+        </div>
+        <div class="endpoints">
+          <figure><img id="vae-end-a" hidden alt="Start character"><figcaption id="vae-lbl-a">—</figcaption></figure>
+          <span class="arrow" aria-hidden="true">→</span>
+          <figure><img id="vae-end-b" hidden alt="End character"><figcaption id="vae-lbl-b">—</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================== DIFFUSION -->
+  <section class="panel" id="panel-diffusion" role="tabpanel" aria-labelledby="tab-diffusion" hidden>
+    <header class="head">
+      <p class="eyebrow"><span class="eyebrow__num">C</span> Denoising diffusion · UHaT</p>
+      <h1>Ink out of <em>noise</em>.</h1>
+      <p class="lede">A class-conditional DDPM starts from pure noise and removes it a thousand times. Ask for an Urdu character and it writes eight different hands.</p>
+    </header>
+
+    <div class="grid grid--diff">
+      <article class="card card--picker">
+        <div class="card__head">
+          <h2 class="card__title">Character</h2>
+          <span class="badge badge--quiet" id="diff-count">40</span>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+          <input id="diff-search" type="text" placeholder="Filter characters" autocomplete="off">
+        </label>
+        <div class="chips" id="diff-classes" role="listbox" aria-label="Urdu character classes"></div>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title">Eight new hands</h2>
+          <button class="btn btn--accent btn--sm" id="diff-go" type="button">Generate 8</button>
+        </div>
+        <div class="stage stage--grid stage--diff" id="diff-stage"><p class="stage__note" id="diff-note">Eight denoised samples will appear here.</p><img id="diff-grid" hidden alt="Diffusion samples"></div>
+        <p class="hint" id="diff-meta">Pick a character, then generate. A thousand denoising steps per image.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ RAG -->
+  <section class="panel" id="panel-rag" role="tabpanel" aria-labelledby="tab-rag" hidden>
+    <header class="head">
+      <p class="eyebrow"><span class="eyebrow__num">D</span> Retrieval-augmented generation · BioASQ</p>
+      <h1>Evidence, then <em>answer</em>.</h1>
+      <p class="lede">Five PubMed passages, one grounded answer. The generator may only cite what the retriever found — and must say so when the passages are silent.</p>
+    </header>
+
+    <p class="notice" role="note"><span class="notice__dot" aria-hidden="true"></span>For educational use only. Not medical advice.</p>
+
+    <div class="grid grid--rag">
+      <article class="card">
+        <div class="card__head"><h2 class="card__title">Question</h2><span class="badge badge--quiet" id="rag-mode">RAG</span></div>
+        <label class="sr-only" for="rag-q">Biomedical question</label>
+        <textarea id="rag-q" class="question" rows="3" placeholder="Ask a biomedical research question…" maxlength="1000"></textarea>
+        <div class="row row--between">
+          <button class="btn btn--accent" id="rag-ask" type="button">Ask the corpus</button>
+          <span class="hint" id="rag-meta">Top-5 passages · Qwen2.5-1.5B</span>
+        </div>
+        <div class="examples" id="rag-examples"></div>
+      </article>
+
+      <article class="card card--answer">
+        <div class="card__head">
+          <h2 class="card__title">Grounded answer</h2>
+          <div class="row row--tight">
+            <span class="badge badge--quiet" id="rag-badge">waiting</span>
+            <button class="btn btn--ghost btn--sm" id="rag-copy" type="button">Copy</button>
+          </div>
+        </div>
+        <div class="answer" id="rag-answer"><span class="answer__empty">The answer will appear here, with the passage numbers it cites. Unless the passages are silent — then it should say so.</span></div>
+      </article>
+    </div>
+
+    <div class="passage-head">
+      <h2 class="card__title">Retrieved passages</h2>
+      <span class="hint" id="rag-passage-hint">Ranked by maximum chunk similarity</span>
+    </div>
+    <div class="passages" id="rag-passages"></div>
+  </section>
+
+  <footer class="footer">
+    <span>Four generative models · one studio.</span>
+    <span class="footer__meta">Figures &amp; metrics live in <span class="mono">results/</span></span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="notice">This studio needs JavaScript to talk to the models.</p></noscript>
+<script src="/static/app.js?v=1" defer></script>
+</body>
+</html>
