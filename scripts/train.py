@@ -21,7 +21,16 @@ def run_part(part, args):
     })
 
     if part == "mae":
-        pass
+        from part_a_mae.train import train_mae
+        from part_a_mae.classifier import train_classifier
+        mae_ckpt = str(ckpt_dir / "mae.pt")
+        train_mae(ckpt_path=mae_ckpt, **common_train)
+        train_classifier(
+            mae_ckpt=mae_ckpt,
+            clf_ckpt=str(ckpt_dir / "mae_clf.pt"),
+            results_dir=args.results_dir,
+            seed=args.seed,
+        )
 
     elif part == "vae":
         from part_b_vae.train import train_vae

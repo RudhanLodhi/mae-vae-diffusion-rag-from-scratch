@@ -7,7 +7,13 @@ def run_part(part, args):
     data_dir = Path(args.data_dir)
 
     if part == "mae":
-        pass
+        from part_a_mae.eval import eval_mae
+        eval_mae(
+            mae_ckpt=str(ckpt_dir / "mae.pt"),
+            clf_ckpt=str(ckpt_dir / "mae_clf.pt"),
+            results_dir=args.results_dir,
+            seed=args.seed,
+        )
 
     elif part == "vae":
         from part_b_vae.eval import eval_vae
