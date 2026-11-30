@@ -1,4 +1,4 @@
---extra-index-url https://download.pytorch.org/whl/cpu
+# --extra-index-url https://download.pytorch.org/whl/cpu
 torch
 transformers
 datasets
@@ -6,3 +6,5 @@ diffusers
 rouge-score
 matplotlib
 pillow
+modal
+python-dotenv
