@@ -34,7 +34,13 @@ def run_part(part, args):
         )
 
     elif part == "rag":
-        pass
+        from part_d_rag.eval import eval_rag
+
+        eval_rag(
+            index_dir=str(ckpt_dir / "rag_index"),
+            results_dir=str(Path(args.results_dir) / "rag"),
+            seed=args.seed,
+        )
 
 
 def parse_args() -> argparse.Namespace:

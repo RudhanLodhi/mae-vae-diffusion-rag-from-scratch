@@ -85,10 +85,11 @@ Run from the repository root so the `utils/` and `part_*` packages import cleanl
 python -m scripts.train --part mae          # pretrain + few-label classifier
 python -m scripts.train --part vae
 python -m scripts.train --part diffusion
+python -m scripts.train --part rag          # chunk + embed BioASQ into checkpoints/rag_index/
 python -m scripts.eval  --part mae          # writes figures/metrics into results/
 python -m scripts.eval  --part vae
 python -m scripts.eval  --part diffusion
-python -c "from part_d_rag.build_index import build_index; build_index()"
+python -m scripts.eval  --part rag          # retrieval metrics + 100 generated answers
 ```
 
 Checkpoints are written to `checkpoints/`: `mae.pt`, `mae_clf.pt`, `vae.pt`,
@@ -162,16 +163,23 @@ Key image results: MAE few-label accuracy **54.70%**, VAE test negative ELBO
 
 ## Trained Weights
 
-Local checkpoints are ignored by Git (`checkpoints/` is in `.gitignore`). The files used
-for the reported results are:
+Local checkpoints are ignored by Git (`checkpoints/` is in `.gitignore`). The weights are
+hosted on Hugging Face at
+**[Muhammad-Huzzaifa/mae-vae-diffusion-rag-from-scratch](https://huggingface.co/Muhammad-Huzzaifa/mae-vae-diffusion-rag-from-scratch)**.
+
+The files used for the reported results are:
 
 - **Part A (MAE):** `checkpoints/mae.pt` (encoder + decoder) and `checkpoints/mae_clf.pt` (linear classifier)
 - **Part B (VAE):** `checkpoints/vae.pt`
 - **Part C (DDPM):** `checkpoints/diffusion.pt`
 - **Part D (Chunk Index):** `checkpoints/rag_index/`
 
-> Public Hugging Face / Google Drive links still need to be added after upload. No links
-> are fabricated here.
+Download them into `checkpoints/` (the web app and evaluation scripts expect that layout):
+
+```bash
+huggingface-cli download Muhammad-Huzzaifa/mae-vae-diffusion-rag-from-scratch \
+    --local-dir checkpoints
+```
 
 ---
 
@@ -235,3 +243,7 @@ status : PASSED
 | Diffusion (`/#diffusion`) | RAG (`/#rag`) |
 | :---: | :---: |
 | ![Diffusion](./results/frontend3_diffusion.png) | ![RAG](./results/frontend4_rag.png) |
+
+---
+
+**Trained weights:** https://huggingface.co/Muhammad-Huzzaifa/mae-vae-diffusion-rag-from-scratch

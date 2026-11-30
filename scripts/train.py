@@ -51,7 +51,12 @@ def run_part(part, args):
         )
 
     elif part == "rag":
-        pass
+        from part_d_rag.build_index import build_index
+
+        build_index(
+            index_dir=str(ckpt_dir / "rag_index"),
+            **_filter_none({"batch_size": args.batch_size}),
+        )
 
 
 def parse_args():
