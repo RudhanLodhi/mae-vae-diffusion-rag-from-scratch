@@ -19,7 +19,7 @@ TIMEOUT = 24 * 60 * 60
 
 app = modal.App(PROJECT_NAME)
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
-secrets = [modal.Secret.from_dotenv(ROOT)] if (ROOT / ".env").exists() else []
+secrets = [modal.Secret.from_dotenv(ROOT)]
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
