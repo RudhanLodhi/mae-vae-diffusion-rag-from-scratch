@@ -151,8 +151,8 @@ The required result tables and qualitative write-ups are in:
 - [`results/tables/`](results/tables/) — the same tables as CSV files.
 - [`results/analysis.md`](results/analysis.md) — answers to analysis questions E.1–E.7.
 - [`results/samples.md`](results/samples.md) — five RAG examples with answers, cited passages and reference answers.
-- [`results/human_eval.csv`](results/human_eval.csv) — RAG review sheet plus the 40-character diffusion blind-test sheet. Human judgement columns are intentionally blank until the blind test/review is completed.
-- [`results/human_eval_diffusion_key.csv`](results/diffusion/diffusion_samples.pnghuman_eval_diffusion_key.csv) — answer key mapping the blinded diffusion sheet to the generated character labels. Keep it separate while scoring.
+- [`results/human_eval.csv`](results/human_eval.csv) — completed RAG review sheet (20 questions) and 40-character diffusion blind-test sheet.
+- [`results/diffusion/human_eval_diffusion_key.csv`](results/diffusion/human_eval_diffusion_key.csv) — answer key mapping the blinded diffusion sheet to the generated character labels.
 - `results/mae/mae_metrics.json`, `results/vae_history.json`, `results/diffusion_history.json`, `results/rag/rag_metrics.json` — raw metrics.
 - `results/rag/rag_answers.jsonl` — 100 generated RAG answers with retrieved chunks.
 

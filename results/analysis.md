@@ -1,8 +1,7 @@
 # Analysis
 
-All numbers below are read from the artefacts in `results/`. Where a required
-measurement was not recorded (the human blind test and the human RAG review), it is
-marked as pending rather than estimated.
+All numbers below are read from the artefacts in `results/`, including the completed
+human evaluation and blind-recognition scores in `results/human_eval.csv`.
 
 ## E.1 Why does MAE mask 75% when BERT masks only 15%?
 
@@ -99,8 +98,9 @@ family, ttaa resembles taa, and hamza resembles ayn. A few samples, such as bari
 ttaa, also touch or cross the image border, which creates a stray vertical/horizontal
 stroke.
 
-This is a qualitative statement only; the required blind-recognition scores are not
-recorded in `results/` and remain pending in `results/human_eval.csv`.
+In the blind recognisability test (`results/human_eval.csv`), both members scored **34 / 40 (85.0%)**
+and agreed on **32 / 40 (80.0%)** images, with most errors concentrated on these dot-dependent
+and visually similar forms.
 
 ## E.6 Three retrieval failures
 

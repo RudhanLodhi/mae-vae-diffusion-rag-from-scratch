@@ -36,9 +36,9 @@ from the A100-40GB run log.
 | :--- | ---: |
 | MAE few-label classifier: test accuracy | **54.70%** (2,954 / 5,400; chance 10%) |
 | VAE: test negative ELBO | **131.08** = 106.39 (reconstruction) + 24.70 (KL) nats |
-| Diffusion: blind test, member 1 correct (of 40) | pending human scoring |
-| Diffusion: blind test, member 2 correct (of 40) | pending human scoring |
-| Diffusion: images where both members agreed (of 40) | pending human scoring |
+| Diffusion: blind test, member 1 correct (of 40) | **34 / 40** (85.0%) |
+| Diffusion: blind test, member 2 correct (of 40) | **34 / 40** (85.0%) |
+| Diffusion: images where both members agreed (of 40) | **32 / 40** (80.0%) |
 
 Supplementary: DDPM test noise-prediction MSE = **0.02243**.
 Sources: `results/mae/mae_metrics.json`, VAE evaluation output, diffusion evaluation
@@ -59,13 +59,9 @@ Source: `results/rag/rag_metrics.json` (all 707 test questions).
 | ROUGE-L | 0.2796 |
 | Citation precision | 0.7843 (40 valid citations / 51 total) |
 | “I don't know” rate | 0.06 (6 / 100) |
-| Human: supported, member 1 / member 2 (of 20) | pending human scoring |
-| Human: correct, member 1 / member 2 (of 20) | pending human scoring |
+| Human: supported, member 1 / member 2 (of 20) | **16 / 20** / **15 / 20** |
+| Human: correct, member 1 / member 2 (of 20) | **12 / 20** / **10 / 20** |
 
-Source: `results/rag/rag_metrics.json`; the 20-question human-review sheet is in
-`results/human_eval.csv` (rows with `section=rag`).
-
-> Human-evaluation cells are intentionally blank. No member guesses or human
-> supported/correct labels were present in `results/`, so they have not been invented.
-> The diffusion sheet is in `results/human_eval.csv`; its answer key is kept separately
-> in `results/human_eval_diffusion_key.csv` so the test stays blind.
+Source: `results/rag/rag_metrics.json`; the 20-question human-review sheet and 40-character
+diffusion blind test are recorded in `results/human_eval.csv` (with the diffusion answer key
+in `results/diffusion/human_eval_diffusion_key.csv`).
